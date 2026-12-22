@@ -33,6 +33,12 @@ MODULE = $(CONFIG_TESTING_OSTEST)
 
 CSRCS  = getopt.c libc_memmem.c libc_strto.c restart.c sighelper.c
 
+ifeq ($(CONFIG_ARCH_HAVE_UCONTEXT),y)
+ifneq ($(CONFIG_DISABLE_ALL_SIGNALS),y)
+CSRCS += libc_ucontext.c
+endif
+endif
+
 ifeq ($(CONFIG_TESTING_OSTEST_POLL_CLOSE),y)
 CSRCS += poll_close.c
 endif

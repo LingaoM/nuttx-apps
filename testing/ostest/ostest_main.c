@@ -864,6 +864,10 @@ int main(int argc, FAR char **argv)
     }
 #endif
 
+#if defined(CONFIG_ARCH_HAVE_UCONTEXT) && !defined(CONFIG_DISABLE_ALL_SIGNALS)
+  ucontext_test();
+#endif
+
   /* Verify that stdio works first */
 
   stdio_test();

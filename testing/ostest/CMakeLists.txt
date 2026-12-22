@@ -24,6 +24,10 @@ if(CONFIG_TESTING_OSTEST)
 
   set(SRCS getopt.c libc_memmem.c libc_strto.c restart.c sighelper.c)
 
+  if(CONFIG_ARCH_HAVE_UCONTEXT AND NOT CONFIG_DISABLE_ALL_SIGNALS)
+    list(APPEND SRCS libc_ucontext.c)
+  endif()
+
   if(CONFIG_TESTING_OSTEST_POLL_CLOSE)
     list(APPEND SRCS poll_close.c)
   endif()

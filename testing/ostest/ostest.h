@@ -92,6 +92,10 @@ int getopt_test(void);
 
 /* libc_memmem.c ************************************************************/
 
+#if defined(CONFIG_ARCH_HAVE_UCONTEXT) && !defined(CONFIG_DISABLE_ALL_SIGNALS)
+void ucontext_test(void);
+#endif
+
 int memmem_test(void);
 
 /* libc_strto.c *************************************************************/
