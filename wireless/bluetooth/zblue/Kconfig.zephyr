@@ -46,8 +46,9 @@ config LOG_DEFAULT_LEVEL
 	range 0 4
 
 config LOG_MAX_LEVEL
-	int
+	int "Maximum log level"
 	default 4
+	range 0 4
 
 config SHELL
 	bool "Shell"
