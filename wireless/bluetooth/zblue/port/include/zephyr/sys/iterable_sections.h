@@ -20,12 +20,9 @@
  *
  ****************************************************************************/
 
-/* Iterable sections without a linker script.  Every entry of a type goes
- * to one section whose name is a C identifier, so the linker provides
- * __start_<name> and __stop_<name>, and keeps the section with
- * --gc-sections as long as these symbols are referenced.  This works for
- * entries defined by applications as well.  Unlike Zephyr, entries of a
- * type are in link order, not sorted by name.
+/* The simulator uses GNU ld's automatic start and stop symbols.  Board
+ * linker scripts define the same symbols when collecting these sections
+ * in ROM and initialized RAM.  Entries retain link order in both cases.
  */
 
 #ifndef __APPS_WIRELESS_BLUETOOTH_ZBLUE_PORT_INCLUDE_ZEPHYR_SYS_ITERABLE_SECTIONS_H

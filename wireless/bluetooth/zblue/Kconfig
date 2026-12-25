@@ -27,7 +27,8 @@
 menuconfig ZBLUE
 	bool "zblue: Zephyr Bluetooth host"
 	default n
-	depends on ARCH_SIM && HOST_LINUX
+	depends on (ARCH_SIM && HOST_LINUX) || (BUILD_FLAT && \
+		   (ARCH_BOARD_QEMU_ARMV7A || (ARCH_BOARD_QEMU_RV_VIRT && ARCH_RV32)))
 	depends on TLS_NELEM > 0
 	depends on !WIRELESS_BLUETOOTH_HOST && !NIMBLE
 	depends on UART_BTH4
@@ -52,9 +53,9 @@ menuconfig ZBLUE
 		userspace on top of a small porting layer.  The source is
 		downloaded from the Zephyr release given by ZBLUE_REF.
 
-		Only the simulator is supported for now: initialized data in
-		iterable RAM sections (net_buf pools) is not yet placed in .data
-		by the board linker scripts.
+		The Linux simulator and flat builds on qemu-armv7a and 32-bit
+		rv-virt are supported. The QEMU board linker scripts place the
+		writable net_buf pools in initialized RAM.
 
 		The Bluetooth features are configured with the original
 		Zephyr CONFIG_BT_* options, in the file given by ZBLUE_CONF.
