@@ -190,7 +190,7 @@ $(ZOBJDIR)/%.o: %.c $(ZBLUE_GEN)/zblue.config
 
 $(ZBLUE_GEN)/zblue.o: $(ZOBJS)
 	@echo "LD: zblue.o"
-	$(Q) $(LD) -r -o $@ $(ZOBJS)
+	$(Q) $(CC) $(filter -m%,$(CFLAGS)) -nostdlib -r -o $@ $(ZOBJS)
 
 EXTOBJS += $(ZBLUE_GEN)/zblue.o
 

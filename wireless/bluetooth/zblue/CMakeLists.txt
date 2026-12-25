@@ -237,8 +237,10 @@ if(CONFIG_ZBLUE)
 
   add_custom_command(
     OUTPUT ${ZBLUE_GEN}/zblue.o
-    COMMAND ${CMAKE_C_COMPILER} -r -nostdlib -o ${ZBLUE_GEN}/zblue.o
-            $<TARGET_OBJECTS:zblue_objs>
+    COMMAND
+      ${CMAKE_C_COMPILER}
+      "$<REMOVE_DUPLICATES:$<FILTER:$<TARGET_PROPERTY:zblue_objs,COMPILE_OPTIONS>,INCLUDE,^-m>>"
+      -r -nostdlib -o ${ZBLUE_GEN}/zblue.o $<TARGET_OBJECTS:zblue_objs>
     DEPENDS $<TARGET_OBJECTS:zblue_objs>
     COMMAND_EXPAND_LISTS
     COMMENT "LD: zblue.o")
