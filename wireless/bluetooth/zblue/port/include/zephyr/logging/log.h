@@ -56,11 +56,19 @@ extern "C"
 #  define Z_ZBLUE_LOG_MAX CONFIG_LOG_MAX_LEVEL
 #endif
 
-#ifdef LOG_LEVEL
-#  define Z_ZBLUE_LOG_DEFAULT LOG_LEVEL
-#else
-#  define Z_ZBLUE_LOG_DEFAULT CONFIG_LOG_DEFAULT_LEVEL
-#endif
+/* A header may include log.h before the module defines LOG_LEVEL.
+ * Resolve the level when the module registers.
+ */
+
+#define Z_ZBLUE_LEVEL_0 1
+#define Z_ZBLUE_LEVEL_1 1
+#define Z_ZBLUE_LEVEL_2 1
+#define Z_ZBLUE_LEVEL_3 1
+#define Z_ZBLUE_LEVEL_4 1
+
+#define Z_ZBLUE_LOG_DEFAULT \
+  COND_CODE_1(IS_ENABLED(UTIL_CAT(Z_ZBLUE_LEVEL_, LOG_LEVEL)), \
+              (LOG_LEVEL), (CONFIG_LOG_DEFAULT_LEVEL))
 
 #define Z_ZBLUE_LOG_RESOLVE(...) \
   GET_ARG_N(2, __VA_ARGS__, Z_ZBLUE_LOG_DEFAULT)
